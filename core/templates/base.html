@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -9,10 +9,10 @@
   {% block extra_css %}
   {% endblock %}
 </head>
-<body>
- <nav class="navbar" >
+<body data-theme="studio">
+ <nav class="navbar" aria-label="Primary navigation">
   <div class="container-fluid">
-    <a class="navbar-brand">f i t A p p</a>
+    <a class="navbar-brand" href="{% url 'homepage' %}">fit<span>App</span></a>
     <ul class="navbar-nav mx-2">
       <li class="nav-item active">
           <a class="nav-link" href="{% url 'homepage' %}">Homepage</a>
@@ -54,10 +54,18 @@
         </li>
       {% endif %}
     </ul>
+    <div class="theme-switcher">
+      <label for="theme-select" class="theme-switcher__label">Theme</label>
+      <select id="theme-select" class="theme-switcher__select" aria-label="Choose site theme">
+        <option value="studio">Studio</option>
+        <option value="dark">Minimal dark</option>
+        <option value="colorful">Colorful</option>
+      </select>
+    </div>
   </div>
  </nav>
 
- <div class="col-sm-10 ">
+ <main class="site-content">
       {% if messages %}
         {% for message in messages %}
           <div class="alert alert-{% if message.tags == 'error' %}danger{% elif message.tags == 'info' %}success{% endif %}" role="alert">
@@ -67,6 +75,7 @@
       {% endif %}
       {% block content %}
       {% endblock %}
- </div>
+ </main>
+ <script src="{% static 'js/theme-switcher.js' %}"></script>
 </body>
 </html>
