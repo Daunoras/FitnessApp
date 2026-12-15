@@ -1,9 +1,10 @@
-from datetime import date, timedelta
+from datetime import timedelta
 
 from django.conf import settings
 from django.db.models import Q
 from django.shortcuts import render
 from django.http import JsonResponse
+from django.utils import timezone
 
 from fitness.models import Exercise, Workout
 from nutrition.models import DayOfEating
@@ -61,7 +62,7 @@ def get_chart_data(request):
 
 def get_calendar_data(request):
     days = []
-    today = date.today()
+    today = timezone.localdate()
     start = today - timedelta(days=30)
     start = start - timedelta(days=start.weekday())
     current_day = start

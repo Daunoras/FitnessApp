@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" preserveAspectRatio="xMaxYMid meet" aria-hidden="true">
+  <defs>
+    <filter id="grain"><feTurbulence baseFrequency=".65" numOctaves="3" stitchTiles="stitch"/></filter>
+    <!-- Half of the figure, reflected across the centre of the lift. -->
+    <g id="lifter-side">
+      <path d="M-1 214H47L64 253Q75 278 71 308L68 331 74 357Q79 374 71 401L65 437 74 447 97 457 100 468H42L38 451 41 437 35 405Q27 381 31 363L27 341 17 314 5 279-1 272Z"/>
+      <path fill="#423037" d="M28 263 52 255 62 282 59 310 51 325 46 296ZM39 346 49 351 45 379 53 425 40 395 36 370Z"/>
+      <path fill="#b84526" d="M64 277 69 303 66 324 62 314ZM71 361 73 379 66 410 68 380Z"/>
+      <path d="M-1 88H21L25 103 41 111 64 117Q92 117 98 144L99 161Q108 178 105 196L110 211Q117 224 112 248L107 280 112 291 108 304 96 310 83 307 78 295 85 277 82 245Q76 224 80 211L73 188 68 168 57 192 48 213 49 233-1 243Z"/>
+      <path fill="#423037" d="M24 111 48 118 26 122 5 135ZM68 125Q88 124 91 149L79 140 65 139 53 146ZM80 160 91 156 99 180 94 197 86 184ZM87 213 97 205 92 224 97 262 86 243Z"/>
+      <path fill="#ef5927" d="M70 120Q92 121 96 145L89 135 84 126ZM97 162 103 180 102 192 99 175ZM108 214 112 234 107 264 106 235Z"/>
+      <path fill="#423037" d="M4 144 37 132 58 146 53 160 29 166 7 162ZM48 178 54 170 46 195 31 209 36 189Z"/>
+      <path fill="#352630" d="M-1 236 47 231 62 250 22 266-1 258Z"/>
+    </g>
+    <!-- One thin iron disc, viewed slightly off axis. -->
+    <g id="iron-disc">
+      <path d="M-12-75H0V75H-12A13 75 0 0 1-12-75Z" stroke="#181820" stroke-width="2"/>
+      <path d="M-12-74A13 75 0 0 0-12 74" fill="none" stroke="#713129" stroke-width="3"/>
+      <path d="M-15-72H-6L-10-60H-19Z" fill="#b64523"/>
+      <ellipse rx="13" ry="75"/>
+    </g>
+    <g id="iron-stack">
+      <path d="M0-12H12V12H0Z"/>
+      <use href="#iron-disc" x="35"/>
+      <use href="#iron-disc" x="48"/>
+      <use href="#iron-disc" x="61"/>
+      <use href="#iron-disc" x="74"/>
+      <ellipse cx="74" rx="13" ry="75" stroke="#522729" stroke-width="2"/>
+      <ellipse cx="75" rx="9" ry="63" stroke="#893724" stroke-width="3"/>
+      <path d="M75-9H154V9H75Z"/>
+      <path fill="#cb572c" d="M76-8H154V-5H76Z"/>
+      <ellipse cx="154" rx="3" ry="9"/>
+    </g>
+  </defs>
+
+  <!-- Radiating bands and layered ridgelines. -->
+  <path fill="#ffb05b" d="M0 0H800V500H0Z"/>
+  <path fill="#ff873f" d="M452 321 0 155V39ZM452 321 48 0H193ZM452 321 292 0H390ZM452 321 493 0H594ZM452 321 706 0H800V36ZM452 321 800 134V223Z"/>
+  <circle cx="452" cy="211" r="177" fill="#ffe2a0"/>
+  <path fill="#f66b2e" d="M0 210 124 154 241 212 285 185 360 229 468 256 595 182 633 196 748 120 800 150V500H0Z"/>
+  <path fill="#da431e" d="M0 159 158 238 197 211 335 278 425 241 549 276 664 206 708 225 800 175V500H0Z"/>
+  <path fill="#a52d1a" d="M0 278 169 311 262 294 386 353 486 312 568 332 800 233V500H0Z"/>
+  <path fill="#702427" d="M0 330 138 348 321 386 465 367 603 401 800 313V500H0Z"/>
+  <path fill="#40202a" d="M0 372 342 427 549 439 800 382V500H0Z"/>
+  <path fill="#181820" d="M0 466 247 457 371 460 459 455 594 462 800 438V500H0Z"/>
+
+  <g transform="translate(452 0)" fill="#181820">
+    <use href="#lifter-side"/>
+    <use href="#lifter-side" transform="scale(-1 1)"/>
+    <!-- Head, neck and lifting belt. -->
+    <path d="M-23 96-29 77-30 58-19 45 4 41 22 47 30 55 27 68 29 77 35 85 29 88 26 101 17 109 1 105-7 117Z"/>
+    <path fill="#4a3035" d="M-26 59-15 49 5 45 23 51 5 53-9 60-13 74-20 68-22 81Z"/>
+    <path fill="#b74425" d="M22 62 28 59 26 71 15 73ZM25 77 33 85 26 85 23 93 9 84Z"/>
+    <path fill="#482c30" d="M-9 86 7 98 24 98 16 105 1 101Z"/>
+    <path d="M-51 209H51V235H-51Z"/>
+    <path fill="#6d3930" d="M-50 214H50V217H-50ZM-50 229H50V232H-50Z"/>
+    <path fill="#181820" stroke="#cf582d" stroke-width="3" d="M-11 214H12V231H-11Z"/>
+
+    <!-- The shaft bows between the grips. Each sleeve follows its end angle. -->
+    <path d="M-162 295Q0 279 162 295" fill="none" stroke="#181820" stroke-width="11"/>
+    <path d="M-157 291Q-133 288.6-112 287.2M-78 285.9Q0 282.1 78 285.9M112 287.2Q133 288.6 157 291" fill="none" stroke="#cb572c" stroke-width="3"/>
+    <use href="#iron-stack" transform="translate(160 295) rotate(5.6)"/>
+    <use href="#iron-stack" transform="scale(-1 1) translate(160 295) rotate(5.6)"/>
+    <path stroke="#b0462b" stroke-width="3" d="M87 296v9m8-9v11m8-12v9m-190-8v9m-8-9v11m-8-12v9"/>
+  </g>
+  <path filter="url(#grain)" opacity=".1" d="M0 0h800v500H0z"/>
+</svg>

@@ -1,27 +1,52 @@
 {% extends "base.html" %}
 {% load static %}
-
+{% block layout %}home{% endblock %}
 {% block extra_css %}
-    <link rel="stylesheet" href="{% static 'data_charts/css/charts.css' %}">
-    <link rel="stylesheet" href="{% static 'data_charts/css/calendar.css' %}">
+<link rel="stylesheet" href="{% static 'data_charts/css/charts.css' %}">
+<link rel="stylesheet" href="{% static 'data_charts/css/calendar.css' %}">
 {% endblock %}
-
 {% block content %}
-  <h1>FitnessApp</h1>
-  <p>Eat, train, sleep, repeat</p>
-  <p id="warning" style="color: red; display:none;"></p>
-  {% if user.is_authenticated %}
-    {% if goals %}
-        {% for goal in goals %}
-            <div>
-                <a href="{{ goal.get_detail_view_url_name }}">{{ goal }}</a>
-            </div>
-        {% endfor %}
+<section class="hero {% if user.is_authenticated %}compact{% endif %}">
+  <div class="scene" aria-hidden="true"></div>
+  <div class="intro">
+    <div class="eyebrow"><i></i>{% if user.is_authenticated %}<time id="dashboard-date" datetime="{{ today|date:'Y-m-d' }}">{{ today|date:"l, F j" }}</time>{% else %}Your fitness journal{% endif %}</div>
+    {% if user.is_authenticated %}
+      <h1>Daily overview</h1>
+      <a class="button" href="{% url 'workout-add' %}">+ Add workout</a>
     {% else %}
-        <div>You don't have any active goals set at the moment</div>
-        <br>
+      <h1 class="trail">Find your<br><em>stride.</em></h1>
+      <h1 class="sport">Build<br><em>strength.</em></h1>
+      <h1 class="night">Train after<br><em>dark.</em></h1>
+      <p class="trail">Track your workouts, nutrition, and weight in one place. See how each day adds up.</p>
+      <p class="sport">Log every set, track your protein, and watch your lifts climb.</p>
+      <p class="night">Early mornings or late nights, keep your workouts, meals, and progress in sync.</p>
+      <a class="button" href="{% url 'account_signup' %}">Get started <span aria-hidden="true">→</span></a>
     {% endif %}
-
+  </div>
+</section>
+{% if not user.is_authenticated %}
+<section class="features">
+  <article>
+    <svg viewBox="0 0 24 24"><path d="m6 18 12-12M3 12l9 9M12 3l9 9M2 16l6 6M16 2l6 6"/></svg>
+    <h2>Training</h2><p>Log sets, reps, and personal bests.</p>
+  </article>
+  <article>
+    <svg viewBox="0 0 24 24"><path d="M12 9C-2 2 3 25 10 21q2-1 4 0C21 25 26 2 12 9ZM12 9Q12 5 9 3M13 6q0-5 6-4-1 5-6 4Z"/></svg>
+    <h2>Nutrition</h2><p>Keep track of daily calories and protein.</p>
+  </article>
+  <article>
+    <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M6 8q6-5 12 0l-3 5H9zM12 13l2-4"/></svg>
+    <h2>Weight</h2><p>Follow your weight trends over time.</p>
+  </article>
+</section>
+{% else %}
+    <p id="warning" style="display:none"></p>
+    <section class="goals">
+      <h2>Active goals</h2>
+      {% for goal in goals %}<a href="{{ goal.get_detail_view_url_name }}">{{ goal }}</a>
+      {% empty %}<a href="{% url 'personal-goals' %}">+ Set a goal</a>{% endfor %}
+    </section>
+    <h2>Activity calendar</h2>
     <div id="menu" popover>
         <div id="menu-info"></div>
         <a id="training-button" class="button">Training session</a>
@@ -49,3 +74,4 @@
     <script type="module" src="{% static 'js/dashboard_calendar_controller.js' %}"></script>
   {% endif %}
 {% endblock %}
+

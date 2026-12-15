@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" preserveAspectRatio="xMaxYMid meet" aria-hidden="true">
+  <defs>
+    <filter id="grain"><feTurbulence baseFrequency=".65" numOctaves="3" stitchTiles="stitch"/></filter>
+    <linearGradient id="dusk" x2="0" y2="1">
+      <stop stop-color="#110f23"/><stop offset=".37" stop-color="#43205d"/>
+      <stop offset=".61" stop-color="#ee4489"/><stop offset=".72" stop-color="#ff995c"/>
+      <stop offset=".75" stop-color="#201231"/><stop offset="1" stop-color="#0b0b19"/>
+    </linearGradient>
+    <pattern id="windows" width="32" height="38" patternUnits="userSpaceOnUse">
+      <path fill="#161132" d="M0 0h32v38H0z"/>
+      <path fill="#7edcff" opacity=".8" d="M3 5h4v3H3zm9 0h4v3h-4zM3 24h4v3H3zm20 0h4v3h-4z"/>
+      <path fill="#ffa987" d="M12 15h4v3h-4zm11 18h4v3h-4z"/>
+    </pattern>
+    <filter id="neon" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="9"/>
+    </filter>
+    <g id="palm" fill="#0b0b1c">
+      <path d="M0 0Q35 125 22 266h16Q40 108 0 0"/>
+      <path id="frond" d="M0 0Q-48-45-100 23l24-12-5 9 23-16-2 8 21-10-4 7 28-6Z"/>
+      <use href="#frond" transform="rotate(42) scale(.8)"/>
+      <use href="#frond" transform="rotate(-37) scale(.75)"/>
+      <use href="#frond" transform="rotate(-75) scale(.62)"/>
+      <use href="#frond" transform="scale(-1 1) rotate(16)"/>
+      <use href="#frond" transform="scale(-.8 .8) rotate(-23)"/>
+      <use href="#frond" transform="scale(-.75 .75) rotate(64)"/>
+      <use href="#frond" transform="scale(-.8 .8) rotate(-54)"/>
+    </g>
+    <g id="sign" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <circle r="126" stroke="var(--tube)" stroke-dasharray="555 18 201 18"/>
+      <g transform="rotate(-18)" stroke="var(--bar)">
+        <path d="M-50-8H50M-50 8H50M-91 0h-9M91 0h9"/>
+        <rect x="-72" y="-46" width="22" height="92" rx="7"/>
+        <rect x="50" y="-46" width="22" height="92" rx="7"/>
+        <rect x="-90" y="-30" width="18" height="60" rx="6"/>
+        <rect x="72" y="-30" width="18" height="60" rx="6"/>
+      </g>
+    </g>
+  </defs>
+  <path fill="url(#dusk)" d="M0 0h800v500H0z"/>
+  <path fill="#542060" d="M0 335h112v-81h50v37h42v-60h38v73h73v-58h42v65h31v-29h41v-42h35v68h40v-31h33v26h68v-54h50v-35h32v68h81v-66h32v171H0Z"/>
+  <path fill="url(#windows)" d="M0 284h95v-86h48v83h34V166h50v145h28V210h14v-25h20v25h14v98h30v-34h47v52h62v-32h33v59h48v-40h36v-41h42v58h31V189h52v124h45v-43h29v-68h52v175H0Z"/>
+  <path stroke="#5bf9ff" stroke-width="3" d="M635 308V192h46M182 168h43"/>
+  <path stroke="#ff4387" stroke-width="3" d="M259 300v-86h41M750 206h50"/>
+  <use href="#palm" transform="translate(720 94) scale(1.13)"/>
+  <use href="#palm" transform="translate(306 159) scale(-.84 .84)"/>
+  <path stroke="#100b1f" stroke-width="10" d="M407 222v155m135-155v155M0 346h800M0 371h800"/>
+  <g transform="translate(475 170)">
+    <use href="#sign" style="--tube:#ff008c;--bar:#00eaff" stroke-width="24" filter="url(#neon)"/>
+    <use href="#sign" style="--tube:#ff289d;--bar:#22edff" stroke-width="9"/>
+    <use href="#sign" style="--tube:#ffecfe;--bar:white" stroke-width="3"/>
+  </g>
+  <g filter="url(#neon)" opacity=".72">
+    <path fill="#ff168e" d="m349 383 73-3-117 120h-69zm201 0h45l72 117h-33z"/>
+    <path fill="#28e2ff" d="M435 385h87l39 115H381Z"/>
+  </g>
+  <path stroke="#090916" stroke-width="4" opacity=".7" d="M0 400h800M0 454h800M400 375 175 500m355-125 164 125"/>
+  <path stroke="#efa3ed" opacity=".65" d="M343 395h42m64-6h65m51 24h44m-290 14h58m49 10h94m-173 29h100m-205 9h73m280-4h52"/>
+  <path filter="url(#grain)" opacity=".12" d="M0 0h800v500H0z"/>
+</svg>

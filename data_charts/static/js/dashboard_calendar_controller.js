@@ -1,11 +1,20 @@
 import ActivityCalendar from "./activity_calendar.js";
-import { findPoints, tooltipText, showTooltip, hideTooltip } from './tooltip.js';
 import { fetchCalendarData, updatePopover } from './calendar_service.js';
 
 
 const calendarContainer = document.getElementById("calendar-grid");
 
-let backendCalendarData = await fetchCalendarData();
+const backendCalendarData = await fetchCalendarData() ?? [];
+// The calendar request can cross midnight after the page was rendered.
+const today = backendCalendarData.find(day => day.is_today);
+const heading = document.getElementById('dashboard-date');
+if (today && heading.dateTime !== today.date) {
+    heading.dateTime = today.date;
+    heading.textContent = new Date(today.date + 'T12:00:00').toLocaleDateString('en-US', {
+        weekday: 'long', month: 'long', day: 'numeric'
+    });
+}
+
 const activityCalendar = new ActivityCalendar(calendarContainer, backendCalendarData);
 activityCalendar.render();
 
@@ -16,15 +25,8 @@ calendarContainer.addEventListener("click", (e) => {
         return;
     }
     const day = activityCalendar.dayData.get(card);
-    document.getElementById("menu-info").innerHTML =
-        `<span>${day.date}</span>
-        <br>
-        <span>${day.workout_type}</span>
-        <br>
-        <span>${day.nutritionInfo}</span>
-        <br>
-        <span>${day.weightInfo}</span>`;
-    activityCalendar.selectedDay = day;
+    document.getElementById("menu-info").textContent =
+        [day.date, day.workout_type, day.nutritionInfo, day.weightInfo].filter(Boolean).join('\n');
     updatePopover(day);
     menu.showPopover();
 });
