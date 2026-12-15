@@ -11,6 +11,7 @@ class Chart {
         this.normalizedDates = [];
         this.coordinates = [];
         this.lines = [];
+        window.addEventListener('themechange', () => this.resizeChart());
         window.addEventListener('resize', () => this.resizeChart());
     }
 
@@ -57,7 +58,7 @@ class Chart {
 
         for (let i = 0; i < allTimestamps.length; i++) {
             let offsetedDates = allTimestamps[i].map(date => date - startingDate);
-            let normalized = offsetedDates.map(date => date / dateEndPoint);
+            let normalized = offsetedDates.map(date => dateEndPoint ? date / dateEndPoint : 0.5);
             this.normalizedDates.push(normalized);
         }
     }
@@ -76,13 +77,13 @@ class Chart {
         if (this.data[index].data.length == 1 && this.data.length == 1) {
             let x = (this.canvas.width - 100) * 0.5 + 80;
             let y = (this.canvas.height - 50) - 0.7 * (this.canvas.height - 90);
-            this.points[0]['x'] = x;
-            this.points[0]['y'] = y;
+            this.lines[index][0]['x'] = x;
+            this.lines[index][0]['y'] = y;
             lineCoordinates.push([x, y]);
         } else {
             for (let i = 0; i < this.data[index].data.length; i++) {
                 let x = (this.canvas.width - 100) * this.normalizedDates[index][i] + 80;
-                let y = (this.canvas.height - 50) - (this.data[index].data[i] / maxValue) * (this.canvas.height - 90);
+                let y = (this.canvas.height - 50) - (this.data[index].data[i] / (maxValue || 1)) * (this.canvas.height - 90);
                 this.lines[index][i]['x'] = x;
                 this.lines[index][i]['y'] = y;
                 lineCoordinates.push([x, y]);
@@ -93,6 +94,7 @@ class Chart {
     }
 
     getLineColor(index) {
+         if (index === 0) return getComputedStyle(this.canvas).getPropertyValue('--accent').trim();
          const hue = (index * 137.508) % 360;
          return `oklch(65% 0.15 ${hue})`;
     }
@@ -112,7 +114,7 @@ class Chart {
         for (let i = 1; i < coordinates.length; i++){
             this.ctx.lineTo(coordinates[i][0], coordinates[i][1]);
         }
-        this.ctx.strokeStyle = lineColor;
+        this.ctx.fillStyle = this.ctx.strokeStyle = lineColor;
         this.ctx.stroke();
 
         for (let i = 0; i < coordinates.length; i++) {
@@ -138,7 +140,7 @@ class Chart {
         this.ctx.strokeStyle = 'gray';
         this.ctx.stroke();
         this.ctx.font = '22px Arial';
-        this.ctx.fillStyle = 'black';
+        this.ctx.fillStyle = getComputedStyle(this.canvas).color;
         this.ctx.textAlign = 'center';
         this.ctx.fillText(this.model, this.canvas.width / 2, 20);
 
